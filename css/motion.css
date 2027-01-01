@@ -1,0 +1,409 @@
+#halo,
+#flare {
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+#halo {
+  width: 800px;
+}
+#halo:after {
+  box-shadow:
+    0 0 4px #a0deff,
+    0 0 14px #4795e3b0,
+    0 0 46px #347dcc80,
+    0 0 94px #22539866;
+}
+#flare {
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    #fff5db 1%,
+    #ffd294ba 2%,
+    #ffb26855 6%,
+    #feb47217 17%,
+    transparent 55%
+  );
+}
+#flare:after {
+  display: none;
+}
+#flare:before {
+  opacity: 0.52;
+}
+#origin {
+  display: contents;
+}
+#origin #view {
+  touch-action: pan-y;
+}
+.intro {
+  transition: opacity 0.32s;
+}
+#controls button[aria-pressed='true'] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+#postcard,
+#preview {
+  position: relative;
+}
+#postcard {
+  position: absolute;
+  z-index: 2;
+  left: var(--side);
+  width: min(36vw, 410px);
+  background: #09172bef;
+  border: 1px solid #e8c58c50;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 65px #01061366;
+  margin-top: 55px;
+}
+#postcard img {
+  width: 100%;
+  height: clamp(145px, 23svh, 260px);
+  object-fit: cover;
+}
+#postcard > div {
+  padding: 18px 25px 26px;
+}
+#postcard h3,
+.itinerary h3 {
+  font: 500 clamp(36px, 3.8vw, 66px) / 1.1 var(--font);
+  margin: 7px 0;
+}
+#postcard p,
+#preview p {
+  margin: 0 0 14px;
+}
+.dismiss {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #051226c9;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+#preview h3 {
+  margin: 0;
+}
+#preview .gold {
+  min-height: 42px;
+}
+.block {
+  margin: clamp(38px, 4.2vw, 68px) 0;
+}
+.itineraries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.itinerary {
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  border-radius: 14px;
+  min-height: clamp(300px, 28vw, 460px);
+  background: #101929;
+}
+.itinerary img,
+.itinerary:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.itinerary:before {
+  content: '';
+  background: linear-gradient(transparent 12%, #02091550 39%, #030d1bf7);
+  z-index: -1;
+}
+.itinerary div {
+  width: 100%;
+  padding: 24px;
+}
+.itinerary small,
+.itinerary h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.itinerary h3 {
+  justify-content: space-between;
+  font-size: clamp(34px, 3vw, 54px);
+}
+.itinerary span {
+  font-size: 13px;
+}
+details {
+  overflow: hidden;
+  padding: 0 14px;
+}
+details[open] {
+  background: linear-gradient(100deg, #132239, transparent);
+  border-color: #e8c58c70;
+}
+details p {
+  max-width: 74ch;
+  margin: 0 0 24px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '+';
+  color: var(--gold);
+  font: 28px/1 var(--font);
+  transition: transform 0.35s;
+}
+details[open] summary:after {
+  transform: rotate(45deg);
+}
+footer {
+  background: radial-gradient(ellipse at 50% 140%, #193049, transparent 80%), #040a12;
+}
+.signature {
+  grid-column: 1/-1;
+  text-align: center;
+  line-height: 1;
+  font: 500 min(11vw, 178px) / 1 var(--font);
+  letter-spacing: 0.015em;
+  color: transparent;
+  background: linear-gradient(175deg, #eac3836b, #8db5df09 86%);
+  background-clip: text;
+  border-top: 1px solid var(--line);
+  padding-top: 2vw;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .flight {
+    z-index: 2;
+  }
+  .viewer:has(#preview img) {
+    min-height: 720px;
+  }
+}
+@media (max-width: 760px) {
+  #origin {
+    display: block;
+    width: 100%;
+    height: min(88vw, 48svh);
+  }
+  #postcard {
+    position: relative;
+    left: auto;
+    width: 90%;
+    margin: 12px auto 28px;
+  }
+  #postcard img {
+    height: 122px;
+  }
+  #postcard > div {
+    padding: 12px 18px 16px;
+  }
+  .intro[inert] {
+    display: none;
+  }
+  .itineraries {
+    grid-template-columns: 1fr;
+  }
+  .itinerary {
+    min-height: 255px;
+  }
+  summary {
+    font-size: 16px;
+  }
+  .viewer #controls {
+    gap: 4px;
+    justify-content: center;
+    left: 0;
+    right: 0;
+  }
+  #controls button {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: depart 0.19s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 0.32s ease-out both;
+  }
+  @keyframes depart {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+  @keyframes beacon {
+    0% {
+      opacity: 0.75;
+      transform: scale(0.62);
+    }
+    85%,
+    100% {
+      opacity: 0;
+      transform: scale(1.65);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      opacity: 0.55;
+    }
+  }
+  #stage:not(.lite) .pin:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ffd08a;
+    border-radius: 50%;
+    animation: beacon 3.1s infinite;
+    pointer-events: none;
+  }
+  #stage:not(.lite) #stars {
+    animation: shimmer 4.7s ease-in-out infinite alternate;
+  }
+  #stage.paused .pin:after,
+  #stage.paused #stars {
+    animation-play-state: paused;
+  }
+  .card,
+  .itinerary {
+    transition: transform 0.2s ease-out;
+  }
+  .itinerary img {
+    transition: scale 1s;
+  }
+  .itinerary:hover img {
+    scale: 1.074;
+  }
+  a svg,
+  button svg {
+    transition: transform 0.35s;
+  }
+  .gold:hover svg,
+  .benefits a:hover svg {
+    transform: translateX(4px) rotate(-8deg);
+  }
+  .gold {
+    background-image: linear-gradient(117deg, #f3d9aa 20%, #fff3d9 44%, #dfb776 62%, #eed09b);
+    background-size: 230% 100%;
+    background-position: 100%;
+    transition:
+      background-position 0.65s,
+      box-shadow 0.45s,
+      transform 0.35s;
+  }
+  .gold:hover {
+    background-position: 0;
+  }
+}
+.panorama {
+  height: clamp(280px, 49svh, 630px);
+  position: relative;
+  margin: 0 calc(-1 * var(--side)) 3.5vw;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  padding: 0 var(--side) 4svh;
+}
+.panorama img,
+.panorama:after {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  z-index: -2;
+}
+.panorama:after {
+  content: '';
+  background:
+    linear-gradient(0deg, #060e19 7%, #060e19a8 28%, transparent 73%),
+    linear-gradient(90deg, #060e1959, transparent);
+  z-index: -1;
+}
+.panorama h1 {
+  font-size: clamp(54px, 8vw, 130px);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin: 12px 0;
+}
+.panorama small {
+  color: #ffe3b0;
+  text-shadow: 0 1px 5px #000;
+}
+.split a:has(.cover) {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.cover {
+  display: block;
+  transition: scale 0.8s;
+}
+.cover:hover {
+  scale: 1.05;
+}
+@media (max-width: 760px) {
+  .panorama h1 {
+    font-size: min(12vw, 60px);
+  }
+  .panorama + .split > div:first-child {
+    order: 2;
+  }
+  .hero:has(#origin) {
+    padding-bottom: 54px;
+  }
+  .viewer .flight {
+    margin-bottom: 85px;
+  }
+  .hero #controls {
+    right: 3%;
+    bottom: 8%;
+  }
+}
+#halo:not([style]),
+#flare:not([style]) {
+  display: none;
+}
+#stage:not(.flat) #view {
+  outline-offset: -3px;
+}
+#stage.lite #stars {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pin {
+    animation: appear 0.38s both;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}

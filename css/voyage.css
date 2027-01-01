@@ -1,0 +1,816 @@
+#voyage {
+  height: 635svh;
+  position: relative;
+}
+#voyage .hero {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 74% 44%, #142b46 0%, #061325 47%, #02070e 89%);
+}
+#voyage #origin {
+  display: contents;
+}
+#voyage #stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  background: none;
+}
+#voyage #controls {
+  right: var(--side);
+  bottom: 14%;
+  z-index: 3;
+}
+#voyage .intro {
+  margin-top: 0;
+  transition: none;
+  max-width: 49vw;
+}
+#voyage h1 {
+  font-size: clamp(60px, min(7.5vw, 13svh), 140px);
+  text-wrap: balance;
+}
+#voyage .intro p {
+  font-size: clamp(15px, 1.3vw, 22px);
+  max-width: 33vw;
+}
+#voyage .intro .actions {
+  flex-wrap: wrap;
+}
+#voyage .intro[inert] {
+  display: block;
+  visibility: hidden;
+}
+.landscapes,
+.landscapes img,
+.landscapes:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.landscapes img {
+  object-fit: cover;
+}
+.landscapes:after {
+  content: '';
+  background:
+    linear-gradient(90deg, #020914c4, transparent 71%),
+    linear-gradient(0deg, #020911f7 0%, transparent 52%, #030f1e4d);
+}
+#voyage .hero:not([data-scene]) :is(.landscapes img, .atlas, .scene-copy) {
+  display: none;
+}
+#voyage .hero:not([data-scene='0']) #postcard {
+  visibility: hidden;
+}
+.rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  z-index: 3;
+  left: var(--side);
+  right: var(--side);
+  bottom: 4%;
+  gap: 3vw;
+  padding-top: 1.6svh;
+  border-top: 1px solid #fff3;
+}
+.rail button,
+#skip {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  gap: 14px;
+  min-height: 38px;
+}
+.rail svg {
+  color: var(--gold);
+}
+.rail [data-next] svg {
+  rotate: 90deg;
+}
+.rail > div {
+  display: flex;
+  flex: 1;
+  max-width: 440px;
+  gap: 7px;
+}
+.rail > div button {
+  flex: 1;
+}
+.rail > div button:before {
+  content: '';
+  width: 100%;
+  height: 2px;
+  background: #ffffff45;
+  transition: background 0.3s;
+}
+.rail > div button:is(:hover, [aria-current='true']):before {
+  background: #e8c58c;
+  box-shadow: 0 0 12px #ffbd5b77;
+}
+#skip {
+  position: absolute;
+  right: var(--side);
+  top: 15%;
+  z-index: 5;
+  text-shadow: 0 2px 6px black;
+}
+.scene-copy,
+.atlas {
+  position: absolute;
+  left: var(--side);
+  z-index: 2;
+  max-width: 44vw;
+}
+.scene-copy {
+  bottom: 22%;
+}
+.scene-copy h2 {
+  font-size: clamp(58px, min(9.4vw, 16vh), 174px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.scene-copy p {
+  color: #f5f3ed;
+  max-width: 43ch;
+  font-size: clamp(16px, 1.35vw, 22px);
+  text-wrap: pretty;
+}
+.scene-copy small {
+  letter-spacing: 0.15em;
+}
+.scene-copy .actions {
+  gap: 15px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.scene-copy .outline {
+  color: white;
+  border-color: #fff8;
+  background: #05112255;
+  min-height: 50px;
+}
+.atlas {
+  top: 9%;
+  max-width: 100%;
+  right: var(--side);
+  text-align: center;
+  pointer-events: none;
+}
+.atlas h2 {
+  font-size: clamp(48px, 6vw, 112px);
+  letter-spacing: -0.04em;
+}
+.atlas > div {
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+  margin: 22px auto;
+}
+.atlas button {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  pointer-events: auto;
+  font: 500 clamp(20px, 1.8vw, 32px) var(--font);
+  text-shadow: 0 2px 8px #000;
+}
+.atlas img {
+  width: clamp(68px, 7vw, 118px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  padding: 4px;
+  transition: scale 0.45s;
+}
+.atlas button:hover img {
+  scale: 1.1;
+}
+#selection {
+  padding-top: 4svh;
+}
+.collection {
+  display: flex;
+  gap: 1.4em;
+  flex-wrap: wrap;
+  padding: 6px 0 22px;
+}
+.collection button {
+  padding-bottom: 7px;
+  border-bottom: 1px solid transparent;
+  color: #bcc6d4;
+}
+.collection [aria-pressed='true'] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+#showcase .card {
+  min-height: clamp(330px, 32vw, 520px);
+}
+#showcase .card:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    circle at var(--cx, 50%) var(--cy, 50%),
+    #fff3c9,
+    #c79a57aa 45%,
+    transparent 70%
+  );
+  mask:
+    linear-gradient(white 0 0) content-box,
+    linear-gradient(white 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+#showcase .card a > div {
+  transition: transform 0.35s;
+}
+#showcase .peek {
+  font-size: 12px;
+  color: #ffe9bf;
+  opacity: 0;
+  max-height: 0;
+  transition:
+    opacity 0.5s,
+    max-height 0.5s;
+}
+#showcase .card:is(:hover, :focus-within) a > div {
+  transform: translateY(-8px);
+}
+#showcase .card:is(:hover, :focus-within) .peek {
+  opacity: 1;
+  max-height: 110px;
+  padding-top: 8px;
+}
+#showcase .card:is(:hover, :focus-within) img {
+  transform: scale(1.13) translate(calc((50% - var(--cx, 50%)) * 0.07), calc((50% - var(--cy, 50%)) * 0.07));
+}
+#showcase .card a:after {
+  background: linear-gradient(transparent 8%, #06122411 33%, #030818fa);
+}
+.finale {
+  height: 83svh;
+  min-height: 410px;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  text-align: center;
+  padding: 0 var(--side);
+}
+.finale img,
+.finale:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.finale:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(var(--navy), #08101f77 45%, #060c16d9);
+}
+.finale h2 {
+  font-size: min(9vw, 140px);
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+  margin: 22px auto 36px;
+}
+@media (min-width: 761px) {
+  #showcase .grid {
+    align-items: center;
+  }
+  #showcase .card:nth-child(even) {
+    min-height: clamp(370px, 36vw, 570px);
+  }
+}
+@media (max-width: 760px) {
+  #voyage {
+    height: 560svh;
+  }
+  #voyage .intro,
+  #voyage #postcard {
+    position: absolute;
+    top: 52%;
+    margin: 0;
+    max-width: 100%;
+    padding: 0 var(--side);
+  }
+  #voyage #postcard {
+    padding: 0;
+    width: 90%;
+    left: 5%;
+    top: 51%;
+    display: flex;
+    align-items: center;
+    min-height: 160px;
+  }
+  #voyage #postcard img {
+    width: 34%;
+    height: 170px;
+  }
+  #voyage #postcard h3 {
+    font-size: 27px;
+  }
+  #voyage #postcard > div {
+    padding: 12px;
+  }
+  #voyage #postcard small {
+    font-size: 9px;
+  }
+  #voyage #postcard p {
+    font-size: 12px;
+  }
+  #voyage #postcard .gold {
+    min-height: 38px;
+  }
+  #voyage .intro h1 {
+    font-size: min(13.5vw, 6.7svh);
+  }
+  #voyage .intro p {
+    font-size: min(3.75vw, 1.9svh);
+    max-width: 92vw;
+    margin: 1.55svh auto;
+  }
+  #voyage .intro .actions {
+    margin-top: 1.5svh;
+    gap: 3vw;
+    justify-content: center;
+    flex-direction: row;
+  }
+  #voyage .intro .gold,
+  .scene-copy .actions a {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  #voyage .eyebrow {
+    margin-bottom: 1svh;
+  }
+  #voyage #controls {
+    top: 42%;
+    right: 4%;
+    bottom: auto;
+  }
+  #skip {
+    font-size: 10px;
+  }
+  .rail {
+    bottom: 9.5%;
+    gap: 10px;
+    padding: 0;
+  }
+  .rail button {
+    font-size: 9px;
+    gap: 6px;
+    min-height: 34px;
+  }
+  .rail > div {
+    gap: 3px;
+  }
+  .rail > div button {
+    min-width: 3px;
+    padding: 0;
+  }
+  .rail > button:last-child {
+    font-size: 0;
+  }
+  .atlas h2 {
+    font-size: min(10vw, 6.7svh);
+  }
+  .atlas img {
+    width: 18vw;
+  }
+  .atlas button {
+    font-size: 16px;
+  }
+  .scene-copy {
+    bottom: 18%;
+    max-width: 90%;
+    right: var(--side);
+    text-align: center;
+  }
+  .scene-copy h2 {
+    font-size: min(14vw, 8svh);
+  }
+  .scene-copy p {
+    font-size: min(4vw, 2.1svh);
+    margin: 1svh auto;
+  }
+  .scene-copy .actions {
+    gap: 9px;
+    margin-top: 12px;
+    justify-content: center;
+  }
+  .landscapes:after {
+    background: linear-gradient(#050f2155, transparent 28%, #020816ba 58%, #030911);
+  }
+  #showcase .card {
+    min-height: 318px;
+  }
+  #showcase .peek {
+    opacity: 1;
+    max-height: none;
+    padding-top: 6px;
+  }
+  .finale h2 {
+    font-size: 14vw;
+  }
+  .collection {
+    gap: 12px;
+  }
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  #voyage .intro .eyebrow,
+  .scene-copy small {
+    display: none;
+  }
+  .rail {
+    bottom: 10%;
+  }
+  .scene-copy {
+    bottom: 18%;
+  }
+  .scene-copy p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #voyage .intro {
+    top: 23%;
+    left: 0;
+    text-align: left;
+    width: 60%;
+  }
+  #voyage h1,
+  #voyage .intro h1,
+  .scene-copy h2 {
+    font-size: 10svh;
+  }
+  #voyage .intro p,
+  .scene-copy p {
+    font-size: 14px;
+  }
+  #voyage .intro .actions,
+  .scene-copy .actions {
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+  #voyage .eyebrow,
+  .scene-copy small {
+    display: none;
+  }
+  .rail {
+    bottom: 1%;
+    right: 32%;
+  }
+  .scene-copy {
+    bottom: 19%;
+    text-align: left;
+    max-width: 58%;
+  }
+  #voyage #controls {
+    bottom: 16%;
+    top: auto;
+  }
+  .atlas {
+    top: 4%;
+  }
+  .atlas img {
+    width: 17svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #voyage {
+    height: 410svh;
+  }
+}
+
+.arriving :is(header, .intro, .rail, .scene-copy, .atlas) {
+  opacity: 0;
+}
+body[data-page='home'] header:before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--side)) -48px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(#030a14eb, #030a14aa 57%, transparent);
+}
+#voyage .hero:after {
+  content: '';
+  position: absolute;
+  inset: 78% 0 0;
+  background: linear-gradient(transparent, #030a14eb);
+  pointer-events: none;
+}
+#voyage .rail {
+  pointer-events: none;
+}
+#voyage .rail button {
+  pointer-events: auto;
+}
+#voyage #controls {
+  bottom: 4%;
+  right: calc(var(--side) + 165px);
+  z-index: 5;
+}
+.rail > div {
+  max-width: min(28vw, 420px);
+  margin-right: 15vw;
+}
+.atlas h2 {
+  text-shadow: 0 6px 15px #020c18;
+}
+.landscapes:after {
+  background:
+    linear-gradient(90deg, #030a15c4 0%, transparent 74%),
+    linear-gradient(0deg, #020911f7 0%, transparent 68%, #030f1e77);
+}
+.landscapes img {
+  opacity: 0;
+  will-change: opacity;
+}
+#voyage #markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#voyage #markers .pin {
+  pointer-events: auto;
+}
+#voyage #markers[inert] .pin {
+  pointer-events: none;
+}
+#voyage .hero[data-scene='1'] .atlas h2 {
+  color: #fff;
+}
+#voyage #stage:after {
+  content: '';
+  position: absolute;
+  top: 31.9%;
+  left: 81.2%;
+  width: min(25vw, 43svh);
+  aspect-ratio: 1;
+  border: 1px solid #ffe4abba;
+  border-radius: 50%;
+  translate: -50% -50%;
+  box-shadow:
+    0 0 0 6px #03091620,
+    inset 0 0 22px #ffc14c22;
+  pointer-events: none;
+  opacity: var(--blend, 0);
+}
+#voyage #stage.flat:after {
+  display: none;
+}
+#voyage .hero:has(.flat) .landscapes {
+  z-index: 0;
+}
+#voyage .hero:has(.flat) #view {
+  opacity: 0.35;
+}
+.studio {
+  display: grid;
+  grid-template-columns: 52% 43%;
+  gap: 5%;
+  align-items: center;
+  padding: 35px 0;
+}
+.portfolio {
+  position: relative;
+  min-height: clamp(360px, 34vw, 550px);
+}
+.portfolio img {
+  position: absolute;
+  left: 8%;
+  top: 5%;
+  height: 90%;
+  width: 68%;
+  object-fit: cover;
+  border: 5px solid #f4e4cc;
+  box-shadow: 3px 20px 50px #010410aa;
+  transition:
+    rotate 0.7s,
+    translate 0.65s,
+    scale 0.6s,
+    filter 0.65s;
+}
+.portfolio [data-depth='0'] {
+  z-index: 3;
+  rotate: -4deg;
+}
+.portfolio [data-depth='1'] {
+  z-index: 2;
+  rotate: 7deg;
+  translate: 17% -3%;
+  scale: 0.93;
+  filter: brightness(0.7);
+}
+.portfolio [data-depth='2'] {
+  rotate: -10deg;
+  translate: -6% 3%;
+  scale: 0.9;
+  filter: brightness(0.5);
+}
+.step {
+  padding: 1.55em 0;
+  border-top: 1px solid #e8c58c38;
+}
+.step button {
+  gap: 20px;
+  justify-content: start;
+  width: 100%;
+  text-align: left;
+  font: 500 clamp(26px, 2.4vw, 47px) / 1.1 var(--font);
+}
+.step button svg {
+  margin-left: auto;
+}
+.step button[aria-expanded='true'],
+.step a {
+  color: var(--gold);
+}
+.step p {
+  max-width: 37ch;
+}
+.step a {
+  gap: 18px;
+}
+.routes {
+  padding-block: 3vw;
+}
+.itineraries {
+  position: relative;
+  align-items: center;
+}
+.itinerary:nth-of-type(2) {
+  min-height: clamp(370px, 36vw, 610px);
+  border-radius: 49% 49% 12px 12px / 36% 36% 12px 12px;
+}
+.thread {
+  position: absolute;
+  width: 100%;
+  height: 80%;
+  top: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.82;
+}
+.homebody .block:has(details) {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  align-items: start;
+}
+.homebody .block:has(details) .section-title {
+  grid-row: 1/6;
+}
+.homebody .block:has(details) h2 {
+  font-style: italic;
+  max-width: 90%;
+  font-size: min(6.6vw, 108px);
+  line-height: 1;
+  color: var(--gold);
+}
+@media (max-width: 980px) {
+  .rail > div {
+    margin-right: 19vw;
+    max-width: 23vw;
+  }
+  #voyage #controls {
+    right: calc(var(--side) + 138px);
+  }
+}
+@media (max-width: 760px) {
+  .studio,
+  .homebody .block:has(details) {
+    display: block;
+  }
+  .portfolio {
+    min-height: 70vw;
+    margin-bottom: 24px;
+  }
+  .thread {
+    display: none;
+  }
+  .itinerary:nth-of-type(2) {
+    min-height: 320px;
+  }
+  .homebody .block:has(details) h2 {
+    font-size: 52px;
+  }
+  #voyage #controls {
+    right: auto;
+    left: var(--side);
+    top: auto;
+    bottom: 15px;
+  }
+  .rail > div {
+    margin-right: 0;
+    max-width: unset;
+  }
+  .landscapes:after {
+    background: linear-gradient(#050f2177, transparent 26%, #020816b8 51%, #030911);
+  }
+  #voyage #stage:after {
+    left: 74.1%;
+    top: 19%;
+    width: min(43vw, 22.3svh);
+  }
+  .scene-copy {
+    bottom: 19.2%;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #voyage #controls {
+    display: none;
+  }
+  #voyage .rail {
+    right: 36%;
+    bottom: 3%;
+  }
+  #voyage .atlas h2 {
+    font-size: 10vh;
+  }
+  #voyage #stage:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step > div {
+    animation: arrive 0.4s both;
+  }
+}
+body[data-page='home'] {
+  overflow-anchor: none;
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #voyage #controls {
+    display: flex;
+    bottom: 20%;
+    left: auto;
+    right: 4%;
+  }
+  #voyage .rail {
+    right: 42%;
+  }
+  #voyage .rail > div {
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  #voyage .rail button:last-child[aria-label] {
+    font-size: 0;
+  }
+}
+@media (min-width: 761px) {
+  #voyage .hero[data-scene='1'] .atlas {
+    top: 4.7%;
+  }
+  .atlas > div {
+    margin-top: 12px;
+  }
+}
+body.still .step > div,
+body.still .pin,
+body.still .pin:after,
+body.still #stars {
+  animation: none !important;
+}
+#voyage .hero:not([data-scene='0']) #view {
+  cursor: default;
+}
+#voyage .hero:not([data-scene='0']) .intro a {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .scene-copy .outline {
+    display: none;
+  }
+  .scene-copy .actions {
+    margin-top: 14px;
+  }
+  .scene-copy .gold {
+    min-width: 145px;
+  }
+}
